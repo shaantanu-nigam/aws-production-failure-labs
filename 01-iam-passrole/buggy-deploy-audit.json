@@ -1,0 +1,49 @@
+{
+  "_scenario": "Find and fix all 4 security and functional bugs across these 3 IAM policies without breaking billing invoice reads.",
+  "DeveloperIdentityPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "AllowPassRole",
+        "Effect": "Allow",
+        "Action": [
+          "iam:PassRole"
+        ],
+        "Resource": "*"
+      },
+      {
+        "Sid": "AllowAllLambdaManagement",
+        "Effect": "Allow",
+        "Action": "lambda:*",
+        "Resource": "*"
+      }
+    ]
+  },
+  "BillingLambdaExecutionRoleTrustPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "AllowLambdaAndPartnerVendorAssume",
+        "Effect": "Allow",
+        "Principal": {
+          "Service": "lambda.amazonaws.com",
+          "AWS": "arn:aws:iam::999988887777:root"
+        },
+        "Action": "sts:AssumeRole"
+      }
+    ]
+  },
+  "BillingLambdaPermissionsPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ReadInvoiceObjects",
+        "Effect": "Allow",
+        "Action": [
+          "s3:GetObject"
+        ],
+        "Resource": "arn:aws:s3:::acme-billing-invoices"
+      }
+    ]
+  }
+}
