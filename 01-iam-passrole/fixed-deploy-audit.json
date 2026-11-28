@@ -1,0 +1,70 @@
+{
+  "_scenario": "Least-privilege, defense-in-depth patched IAM policies. Compare side-by-side against buggy-deploy-audit.json.",
+  "DeveloperIdentityPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "AllowPassSpecificBillingRoleToLambdaOnly",
+        "Effect": "Allow",
+        "Action": [
+          "iam:PassRole"
+        ],
+        "Resource": "arn:aws:iam::111122223333:role/BillingLambdaExecutionRole",
+        "Condition": {
+          "StringEquals": {
+            "iam:PassedToService": "lambda.amazonaws.com"
+          }
+        }
+      },
+      {
+        "Sid": "AllowDeploySpecificBillingLambdaOnly",
+        "Effect": "Allow",
+        "Action": [
+          "lambda:CreateFunction",
+          "lambda:UpdateFunctionCode",
+          "lambda:UpdateFunctionConfiguration"
+        ],
+        "Resource": "arn:aws:lambda:us-east-1:111122223333:function:billing-invoice-reader"
+      }
+    ]
+  },
+  "BillingLambdaExecutionRoleTrustPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "AllowLambdaServiceAssume",
+        "Effect": "Allow",
+        "Principal": {
+          "Service": "lambda.amazonaws.com"
+        },
+        "Action": "sts:AssumeRole"
+      },
+      {
+        "Sid": "AllowPartnerVendorAssumeWithExternalId",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::999988887777:root"
+        },
+        "Action": "sts:AssumeRole",
+        "Condition": {
+          "StringEquals": {
+            "sts:ExternalId": "acme-prod-vendor-secret-9f2a7c"
+          }
+        }
+      }
+    ]
+  },
+  "BillingLambdaPermissionsPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ReadInvoiceObjects",
+        "Effect": "Allow",
+        "Action": [
+          "s3:GetObject"
+        ],
+        "Resource": "arn:aws:s3:::acme-billing-invoices/*"
+      }
+    ]
+  }
+}
