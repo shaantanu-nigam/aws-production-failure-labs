@@ -1,0 +1,82 @@
+{
+  "BucketEncryptionConfig": {
+    "sseAlgorithm": "aws:kms",
+    "kmsKeyId": "arn:aws:kms:ap-south-1:111111111111:key/cmk-invoices-prod",
+    "bucketKeyEnabled": true
+  },
+  "AccountA_BucketPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "AllowAccountBAnalyticsRead",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::222222222222:role/AnalyticsWorkerRole"
+        },
+        "Action": ["s3:ListBucket", "s3:GetObject"],
+        "Resource": [
+          "arn:aws:s3:::acme-prod-invoices",
+          "arn:aws:s3:::acme-prod-invoices/*"
+        ]
+      },
+      {
+        "Sid": "EnforceHttpsOnly",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:*",
+        "Resource": [
+          "arn:aws:s3:::acme-prod-invoices",
+          "arn:aws:s3:::acme-prod-invoices/*"
+        ],
+        "Condition": {
+          "Bool": {
+            "aws:SecureTransport": "false"
+          }
+        }
+      }
+    ]
+  },
+  "AccountA_KmsKeyPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "EnableAccountARootAdmin",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+        },
+        "Action": "kms:*",
+        "Resource": "*"
+      },
+      {
+        "Sid": "AllowAccountBDecrypt",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::222222222222:role/AnalyticsWorkerRole"
+        },
+        "Action": "kms:Decrypt",
+        "Resource": "*"
+      }
+    ]
+  },
+  "AccountB_AnalyticsRolePolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ReadAccountAInvoices",
+        "Effect": "Allow",
+        "Action": ["s3:ListBucket", "s3:GetObject"],
+        "Resource": [
+          "arn:aws:s3:::acme-prod-invoices",
+          "arn:aws:s3:::acme-prod-invoices/*"
+        ]
+      },
+      {
+        "Sid": "AllowAccountAKmsDecrypt",
+        "Effect": "Allow",
+        "Action": "kms:Decrypt",
+        "Resource": "arn:aws:kms:ap-south-1:111111111111:key/cmk-invoices-prod"
+      }
+    ]
+  }
+}
