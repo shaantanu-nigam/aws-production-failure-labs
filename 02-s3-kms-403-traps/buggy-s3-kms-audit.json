@@ -1,0 +1,61 @@
+{
+  "BucketEncryptionConfig": {
+    "sseAlgorithm": "aws:kms",
+    "kmsKeyId": "alias/aws/s3",
+    "bucketKeyEnabled": true
+  },
+  "AccountA_BucketPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "AllowAccountBAnalyticsRead",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::222222222222:role/AnalyticsWorkerRole"
+        },
+        "Action": ["s3:ListBucket", "s3:GetObject"],
+        "Resource": "arn:aws:s3:::acme-prod-invoices"
+      },
+      {
+        "Sid": "EnforceHttpsOnly",
+        "Effect": "Allow",
+        "Principal": "*",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::acme-prod-invoices",
+        "Condition": {
+          "Bool": {
+            "aws:SecureTransport": "true"
+          }
+        }
+      }
+    ]
+  },
+  "AccountA_KmsKeyPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "EnableAccountARootAdmin",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+        },
+        "Action": "kms:*",
+        "Resource": "*"
+      }
+    ]
+  },
+  "AccountB_AnalyticsRolePolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ReadAccountAInvoices",
+        "Effect": "Allow",
+        "Action": ["s3:ListBucket", "s3:GetObject"],
+        "Resource": [
+          "arn:aws:s3:::acme-prod-invoices",
+          "arn:aws:s3:::acme-prod-invoices/*"
+        ]
+      }
+    ]
+  }
+}
