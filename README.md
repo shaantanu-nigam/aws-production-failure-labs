@@ -5,7 +5,7 @@ Small, hands-on before-and-after AWS policy audits and zero-cost local simulator
 | Lab | Topic | Local Simulator | Walkthrough |
 | :---: | :--- | :---: | :--- |
 | **01** | [`01-iam-passrole`](./01-iam-passrole) — Wildcard `iam:PassRole` privilege escalation & 2-lock fix | JSON diff | [Watch on YouTube](https://www.youtube.com/watch?v=NFe3lCTgqsw) |
-| **02** | [`02-s3-kms-403-traps`](./02-s3-kms-403-traps) — Why S3 `ListBucket` returns `200 OK` while `GetObject` fails `403` (HTTPS `Deny` + cross-account KMS dual-lock) | `node verify-audit.mjs` (`1/5 → 5/5`) | Coming soon |
+| **02** | [`02-s3-kms-403-traps`](./02-s3-kms-403-traps) — Why S3 `ListBucket` returns `200 OK` while `GetObject` fails `403` (HTTPS `Deny` + cross-account KMS dual-lock) | `node verify-audit.mjs` (`1/5 → 5/5`) | [Watch on YouTube](https://www.youtube.com/watch?v=LfSSftS95h8) |
 
 ---
 
