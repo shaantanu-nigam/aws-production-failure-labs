@@ -9,6 +9,5 @@ Small, hands-on before-and-after AWS policy audits and zero-cost local simulator
 
 ---
 
-Built while studying AWS Solutions Architect Associate (`SAA-C03`) and production cloud security in public.
 - **YouTube:** [@shantanu_nigam](https://www.youtube.com/@shantanu_nigam)
 - **LinkedIn:** [shantanu-nigam](https://www.linkedin.com/in/shantanu-nigam/)
